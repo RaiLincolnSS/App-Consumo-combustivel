@@ -1,0 +1,15 @@
+# ─── Docker Compose para MotoFuel ───
+# Orquestra o container da aplicação Flask com persistência SQLite
+
+services:
+  web:
+    build: .
+    container_name: motofuel-app
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persiste o banco SQLite no host em ./data
+      - ./data:/data
+    environment:
+      - DATABASE_PATH=/data/combustivel.db
+    restart: unless-stopped

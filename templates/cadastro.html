@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}MotoFuel — Novo Abastecimento{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-plus-circle me-2" style="color: var(--accent);"></i>Novo Abastecimento</h1>
+    <p>Registre os dados do seu último abastecimento</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 fade-in">
+        <div class="card-glass p-4">
+            <form method="POST" action="{{ url_for('cadastro') }}" id="formCadastro">
+                <!-- Data -->
+                <div class="mb-3">
+                    <label for="data" class="form-label"><i class="bi bi-calendar3 me-1"></i> Data do Abastecimento</label>
+                    <input type="date" class="form-control" id="data" name="data" required>
+                </div>
+
+                <!-- Km Rodados -->
+                <div class="mb-3">
+                    <label for="km_rodados" class="form-label"><i class="bi bi-signpost-2 me-1"></i> Quilometragem Rodada (Trip)</label>
+                    <div class="input-group">
+                        <input type="number" step="0.1" min="0.1" class="form-control" id="km_rodados" name="km_rodados" placeholder="Ex: 280.5" required>
+                        <span class="input-group-text" style="background: var(--surface); border-color: var(--surface-border); color: var(--text-secondary);">Km</span>
+                    </div>
+                </div>
+
+                <!-- Litros -->
+                <div class="mb-3">
+                    <label for="litros" class="form-label"><i class="bi bi-droplet me-1"></i> Litros Abastecidos</label>
+                    <div class="input-group">
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="litros" name="litros" placeholder="Ex: 8.50" required>
+                        <span class="input-group-text" style="background: var(--surface); border-color: var(--surface-border); color: var(--text-secondary);">L</span>
+                    </div>
+                </div>
+
+                <!-- Valor Total -->
+                <div class="mb-3">
+                    <label for="valor_total" class="form-label"><i class="bi bi-cash me-1"></i> Valor Total Pago</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: var(--surface); border-color: var(--surface-border); color: var(--text-secondary);">R$</span>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="valor_total" name="valor_total" placeholder="Ex: 52.30" required>
+                    </div>
+                </div>
+
+                <!-- Preview da Média -->
+                <div class="card-glass p-3 mb-4" id="previewBox" style="display: none; border-color: rgba(0,212,170,0.2);">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon" style="width: 40px; height: 40px; font-size: 1.1rem;"><i class="bi bi-speedometer"></i></div>
+                        <div>
+                            <small class="text-secondary d-block">Média estimada</small>
+                            <span class="fw-bold fs-5" id="previewMedia" style="color: var(--accent);">— Km/L</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões -->
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-accent flex-grow-1">
+                        <i class="bi bi-check-lg me-1"></i> Salvar Registro
+                    </button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-accent">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Preenche a data de hoje automaticamente
+document.getElementById('data').valueAsDate = new Date();
+
+// Preview em tempo real da média Km/L
+const km = document.getElementById('km_rodados');
+const litros = document.getElementById('litros');
+const previewBox = document.getElementById('previewBox');
+const previewMedia = document.getElementById('previewMedia');
+
+function calcPreview() {
+    const k = parseFloat(km.value);
+    const l = parseFloat(litros.value);
+    if (k > 0 && l > 0) {
+        previewBox.style.display = 'block';
+        previewMedia.textContent = (k / l).toFixed(1) + ' Km/L';
+    } else {
+        previewBox.style.display = 'none';
+    }
+}
+
+km.addEventListener('input', calcPreview);
+litros.addEventListener('input', calcPreview);
+</script>
+{% endblock %}

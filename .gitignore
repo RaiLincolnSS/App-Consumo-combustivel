@@ -5,9 +5,9 @@ __pycache__/
 *.egg-info/
 .env
 
-# Banco de dados (gerado pelo container)
-data/
-*.db
+# Banco de dados — incluído no Git para transporte
+# data/
+# *.db
 
 # Docker
 .docker/
